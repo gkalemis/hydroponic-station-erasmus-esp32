@@ -1,6 +1,6 @@
 # Hydroponic Station Arduino Sketches
 
-ESP32-S3 sketches from *Hydroponics, AI, and IoT for Sustainable Education*, IoT Hydroponic Kit and AI Platform handbook, project 2024-1-PT01-KA220-SCH-000248303. This package contains one folder for each of the 17 handbook listings, two uploaded calibration variants, and a continuous LAN monitor.
+ESP32-S3 sketches from *Hydroponics, AI, and IoT for Sustainable Education*, IoT Hydroponic Kit and AI Platform handbook, project 2024-1-PT01-KA220-SCH-000248303. This package contains one folder for each of the 17 handbook listings, two uploaded calibration variants, a continuous LAN monitor, and a combined HAI MQTT and LAN monitor.
 
 ## Set up Arduino IDE
 
@@ -66,3 +66,7 @@ Open [hydroponic_lan_monitor.ino](sketches/hydroponic_lan_monitor/hydroponic_lan
 5. Interrupt Wi-Fi and confirm the OLED keeps updating. Restore Wi-Fi and reopen the printed address if the router assigned a new one. With the pump supply disconnected, verify the relay remains off on boot and reconnection. The firmware commands GPIO 11 LOW with the handbook's active-high relay assumption. The displayed pump command is software state. There is no physical relay feedback.
 
 Use this HTTP dashboard on a trusted LAN. Keep port 80 off the internet. This monitoring sketch does not run automatic dosing. The POST and dosing sketches remain separately selectable.
+
+## HAI MQTT with local monitoring
+
+The [combined HAI monitor](sketches/hydroponic_hai_monitor/README.md) publishes air temperature and humidity to the HAI platform and serves the full station dashboard on the ESP32-S3. Its setup guide covers the HAI station credentials, sensor mapping and TLS certificate.
